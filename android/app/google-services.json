@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1094457568830",
+    "project_id": "madefork-app",
+    "storage_bucket": "madefork-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1094457568830:android:720df3de35bdc970f5ab6f",
+        "android_client_info": {
+          "package_name": "com.example.madefork_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyrCfVKy-iD5yRJ6zcsG8G8---Gnz1v_c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
