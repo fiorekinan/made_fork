@@ -17,10 +17,10 @@ class _MainNavigationState extends State<MainNavigation> {
   int currentIndex = 0;
 
   final List<Widget> pages = [
-    const HomeScreen(),
+    HomeScreen(),
     WishlistScreen(products: products),
     CartScreen(products: products),
-    const ProfileScreen(),
+    ProfileScreen(),
   ];
 
   void onTabSelected(int index) {

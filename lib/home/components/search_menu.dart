@@ -19,48 +19,43 @@ class _SearchMenuState extends State<SearchMenu> {
 
   final List<Map<String, dynamic>> foods = [
     {
-      "name": "beefteriyaki",
-      "price": "₦1,900",
+      "name": "Beef Teriyaki",
+      "price": "Rp 54.238",
       "image": "beefteriyaki.png",
     },
     {
-      "name": "Egg and\ncucumber…",
-      "price": "₦1,900",
+      "name": "Egg and\nCucumber",
+      "price": "Rp 39.230",
       "image": "egg and cucumber.png",
     },
     {
       "name": "Fish",
-      "price": "₦1,900",
+      "price": "Rp 43.190",
       "image": "fish.png",
     },
     {
       "name": "Fried Chicken",
-      "price": "₦1,900",
+      "price": "Rp. 47.610",
       "image": "fried chicken.png",
     },
     {
-      "name": "Nacos",
-      "price": "₦1,900",
+      "name": "Nachos",
+      "price": "Rp 34.720",
       "image": "nacosmybe.png",
     },
     {
-      "name": "Nasi",
-      "price": "₦1,900",
-      "image": "nasi.png",
-    },
-    {
-      "name": "noodles",
-      "price": "₦1,900",
+      "name": "Curry Noodles",
+      "price": "Rp 42.930",
       "image": "noodles.png",
     },
     {
-      "name": "Sate",
-      "price": "₦1,900",
+      "name": "Chicken Satay",
+      "price": "Rp 52.200",
       "image": "ohsate.png",
     },
     {
-      "name": "Risol",
-      "price": "₦1,900",
+      "name": "Risoles",
+      "price": "Rp 15.790",
       "image": "risoltaiki.png",
     },
   ];

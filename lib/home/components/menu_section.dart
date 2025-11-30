@@ -38,7 +38,7 @@ class _MenuSectionState extends State<MenuSection> {
               shrinkWrap: true,
               scrollDirection: Axis.horizontal,
               itemCount: categories.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 35),
+              separatorBuilder: (_, __) => SizedBox(width: 35),
               itemBuilder: (context, index) {
                 final bool active = index == selectedIndex;
 
@@ -60,7 +60,7 @@ class _MenuSectionState extends State<MenuSection> {
                               : Colors.grey.shade600,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       if (active)
                         Container(
                           height: 3,
@@ -78,7 +78,7 @@ class _MenuSectionState extends State<MenuSection> {
           ),
         ),
 
-        const SizedBox(height: 25),
+        SizedBox(height: 25),
         SizedBox(
           height: 320,
           child: Center(
@@ -86,7 +86,7 @@ class _MenuSectionState extends State<MenuSection> {
               scrollDirection: Axis.horizontal,
               shrinkWrap: true,
               itemCount: currentList.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 20),
+              separatorBuilder: (_, __) => SizedBox(width: 20),
               itemBuilder: (context, index) {
                 final item = currentList[index];
                 return MenuCard(product: item);

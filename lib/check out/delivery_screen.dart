@@ -2,19 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:madefork_app/check out/widgets/delivery_method_card.dart';
 import 'package:madefork_app/check out/widgets/primary_button.dart';
 
+// FORMAT HARGA (Rp)
+String formatPrice(int price) {
+  return "Rp ${price.toString().replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+      (Match m) => "${m[1]}.",
+    )}";
+}
+
 class DeliveryScreen extends StatefulWidget {
   const DeliveryScreen({super.key});
 
   @override
-  State<DeliveryScreen> createState() => _PaymentScreenState();
+  State<DeliveryScreen> createState() => _DeliveryScreenState();
 }
 
-class _PaymentScreenState extends State<DeliveryScreen> {
-  String selectedPayment = 'card';
+class _DeliveryScreenState extends State<DeliveryScreen> {
   String selectedDelivery = 'door';
 
   @override
   Widget build(BuildContext context) {
+    // TERIMA TOTAL DARI CART
+    final args = ModalRoute.of(context)!.settings.arguments;
+    final int totalPrice = (args is int) ? args : 0;
+
     return Scaffold(
       backgroundColor: Color(0xfff5f5f7),
       body: SafeArea(
@@ -23,10 +34,11 @@ class _PaymentScreenState extends State<DeliveryScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // HEADER
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  const Center(
+                  Center(
                     child: Text(
                       "Checkout",
                       style: TextStyle(
@@ -44,20 +56,24 @@ class _PaymentScreenState extends State<DeliveryScreen> {
                   ),
                 ],
               ),
+
               SizedBox(height: 28),
+
               Text(
                 "Delivery",
                 style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
               ),
+
               SizedBox(height: 25),
+
+              // ADDRESS
               Row(
                 children: [
-                  const Text(
+                  Text(
                     "Address details",
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
-                  const Spacer(),
+                  Spacer(),
                   GestureDetector(
                     onTap: () {},
                     child: Text(
@@ -71,7 +87,9 @@ class _PaymentScreenState extends State<DeliveryScreen> {
                   ),
                 ],
               ),
+
               SizedBox(height: 12),
+
               Container(
                 width: double.infinity,
                 padding: EdgeInsets.all(18),
@@ -84,12 +102,11 @@ class _PaymentScreenState extends State<DeliveryScreen> {
                   children: [
                     Text(
                       "Marvis Kparobo",
-                      style:
-                      TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                     Divider(color: Colors.black12, thickness: 1, height: 20),
                     Text(
-                      "Km 5 refinery road oppsite re\npublic road, effurun, delta state",
+                      "Km 5 refinery road opposite re\npublic road, effurun, delta state",
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.black87,
@@ -113,6 +130,7 @@ class _PaymentScreenState extends State<DeliveryScreen> {
               ),
 
               SizedBox(height: 12),
+
               DeliveryMethodCard(
                 selected: selectedDelivery,
                 onChanged: (v) => setState(() => selectedDelivery = v),
@@ -120,24 +138,35 @@ class _PaymentScreenState extends State<DeliveryScreen> {
 
               SizedBox(height: 30),
 
+              // TOTAL (NOW FORMATTED)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children:[
+                children: [
                   Text("Total", style: TextStyle(fontSize: 16)),
                   Text(
-                    "23,000",
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                    formatPrice(totalPrice),
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ],
               ),
-              SizedBox(height: 35),
+
+             SizedBox(height: 35),
+
+              // NEXT BUTTON
               SizedBox(
                 width: double.infinity,
                 height: 68,
                 child: PrimaryButton(
                   text: "Proceed to payment",
                   onPressed: () {
-                    Navigator.pushNamed(context, '/payment');
+                    Navigator.pushNamed(
+                      context,
+                      '/payment',
+                      arguments: totalPrice, // KIRIM TOTAL KE PAYMENT
+                    );
                   },
                 ),
               ),

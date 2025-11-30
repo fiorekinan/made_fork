@@ -74,8 +74,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
               children: [
                 Container(
                   width: double.infinity,
-                  margin: const EdgeInsets.symmetric(horizontal: 0.5),
-                  padding: const EdgeInsets.symmetric(vertical: 70),
+                  margin: EdgeInsets.symmetric(horizontal: 0.5),
+                  padding: EdgeInsets.symmetric(vertical: 70),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(28),
@@ -85,7 +85,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Container(
                         width: 140,
                         height: 140,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: AppColors.primary,
                         ),
@@ -98,8 +98,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      const Text(
+                      SizedBox(height: 20),
+                      Text(
                         "Register",
                         style: TextStyle(
                           fontSize: 28,
@@ -110,36 +110,36 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 40),
+                SizedBox(height: 40),
 
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 32),
+                  padding: EdgeInsets.symmetric(horizontal: 32),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // FULL NAME
-                      const Text(
+                      Text(
                         "Full Name",
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       TextFormField(
                         controller: _nameController,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: "Your Name",
                           enabledBorder: UnderlineInputBorder(),
                         ),
                         validator: (value) =>
                             value!.isEmpty ? "Please enter your name" : null,
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24),
 
-                      const Text(
+                      Text(
                         "Email Address",
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       TextFormField(
                         controller: _emailController,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: "Type Your Email Here",
                           enabledBorder: UnderlineInputBorder(),
                         ),
@@ -147,18 +147,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         validator: (value) =>
                             value!.isEmpty ? "Please enter your email" : null,
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24),
 
-                      const Text(
+                      Text(
                         "Password",
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: 6),
                       TextFormField(
                         controller: _passwordController,
                         obscureText: _obscurePassword,
                         decoration: InputDecoration(
                           hintText: "Type Your Password",
-                          enabledBorder: const UnderlineInputBorder(),
+                          enabledBorder: UnderlineInputBorder(),
                           suffixIcon: IconButton(
                             icon: Icon(
                               _obscurePassword
@@ -180,18 +180,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                       ),
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24),
 
-                      const Text(
+                      Text(
                         "Confirm Password",
                       ),
-                      const SizedBox(height: 6),
+                       SizedBox(height: 6),
                       TextFormField(
                         controller: _confirmPasswordController,
                         obscureText: _obscureConfirm,
                         decoration: InputDecoration(
                           hintText: "Re-type Your Password",
-                          enabledBorder: const UnderlineInputBorder(),
+                          enabledBorder: UnderlineInputBorder(),
                           suffixIcon: IconButton(
                             icon: Icon(
                               _obscureConfirm
@@ -216,20 +216,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         },
                       ),
 
-                      const SizedBox(height: 32),
+                      SizedBox(height: 32),
 
                       GestureDetector(
                         onTap: _isLoading ? null : _register,
                         child: Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          padding: EdgeInsets.symmetric(vertical: 16),
                           decoration: BoxDecoration(
-                            color: const Color(0xffe6533c),
+                            color: Color(0xffe6533c),
                             borderRadius: BorderRadius.circular(30),
                           ),
                           child: Center(
                             child: _isLoading
-                                ? const SizedBox(
+                                ?  SizedBox(
                                     height: 22,
                                     width: 22,
                                     child: CircularProgressIndicator(
@@ -237,7 +237,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : const Text(
+                                : Text(
                                     "Register",
                                     style: TextStyle(
                                       color: Colors.white,
@@ -248,12 +248,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 28),
+                      SizedBox(height: 28),
 
                       Center(
                         child: GestureDetector(
                           onTap: widget.onLoginTap,
-                          child: const Text(
+                          child: Text(
                             "Already have an account? Login",
                             style: TextStyle(
                               fontSize: 14,
@@ -264,7 +264,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 40),
+                      SizedBox(height: 40),
                     ],
                   ),
                 ),

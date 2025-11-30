@@ -23,20 +23,23 @@ class _AuthWrapperState extends State<AuthWrapper> {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
 
-        // Kalau masih loading, jangan kemana-mana
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
         }
 
-        // JIKA USER ADA → JANGAN MASUK HOME → 
-        // BIARKAN ROUTE UTAMA YANG ARAHKAN KE MAIN
         if (snapshot.hasData) {
-          return const SizedBox(); 
-        }
+          Future.microtask(() {
+            Navigator.pushNamedAndRemoveUntil (context, '/login', (route) => false,
+            );
+          });
 
-        // JIKA USER TIDAK ADA → tampilkan login/register
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        
         return _showLogin
             ? LoginScreen(onRegisterTap: _toggleView)
             : RegisterScreen(onLoginTap: _toggleView);

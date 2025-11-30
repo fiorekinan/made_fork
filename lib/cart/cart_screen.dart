@@ -5,6 +5,7 @@ import 'package:madefork_app/check out/widgets/primary_button.dart';
 import 'package:madefork_app/models/products_model.dart';
 import 'package:madefork_app/utils/app_colors.dart';
 import 'package:madefork_app/wishlist/components/wishlist_service.dart';
+import 'package:intl/intl.dart';
 
 class CartScreen extends StatefulWidget {
   final List<ProductsModel> products;
@@ -24,6 +25,24 @@ class _CartScreenState extends State<CartScreen> {
     for (var p in widget.products) {
       quantities[p.id] = 1;
     }
+  }
+
+  // HITUNG TOTAL CART
+  int getTotalPrice() {
+    int sum = 0;
+    for (var p in widget.products) {
+      sum += p.price * quantities[p.id]!;
+    }
+    return sum;
+  }
+
+  String formatPrice(int price) {
+    final formatter = NumberFormat.currency(
+      locale: 'id_ID',
+      symbol: 'Rp ',
+      decimalDigits: 0,
+    );
+    return formatter.format(price);
   }
 
   @override
@@ -182,14 +201,38 @@ class _CartScreenState extends State<CartScreen> {
           ),
         ),
 
+        // TOTAL PRICE DISPLAY
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text("Total", style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
+              Text(
+                formatPrice(getTotalPrice()),
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+        ),
+
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: SizedBox(
             width: double.infinity,
             height: 65,
-            child: PrimaryButton(text: "Complete Order", onPressed: () {
-              Navigator.pushNamed(context, '/delivery');
-            }),
+            child: PrimaryButton(
+              text: "Complete Order",
+              onPressed: () {
+                final int total = getTotalPrice();
+
+                Navigator.pushNamed(
+                  context,
+                  '/delivery',
+                  arguments: total,
+                );
+              },
+            ),
           ),
         ),
       ],

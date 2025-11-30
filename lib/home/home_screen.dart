@@ -14,19 +14,19 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 15),
-              const CustomHomeAppBar(),
-              const SizedBox(height: 15),
+              SizedBox(height: 15),
+              CustomHomeAppBar(),
+              SizedBox(height: 15),
 
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       SearchScreen(),
                       SizedBox(height: 30),
                       MenuSection(),

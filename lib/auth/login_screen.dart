@@ -44,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text("An error occurred. Please try again later."),
             backgroundColor: Colors.red,
           ),
@@ -75,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
               // HEADER
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 70),
+                padding: EdgeInsets.symmetric(vertical: 70),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(28),
@@ -85,7 +85,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Container(
                       width: 140,
                       height: 140,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: AppColors.primary,
                       ),
@@ -98,8 +98,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 20),
-                    const Text(
+                    SizedBox(height: 20),
+                     Text(
                       "Login",
                       style: TextStyle(
                         fontSize: 28,
@@ -110,21 +110,21 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
 
-              const SizedBox(height: 40),
+              SizedBox(height: 40),
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 32),
+                padding: EdgeInsets.symmetric(horizontal: 32),
                 child: Form(
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text("Email Address", style: TextStyle(color: Colors.grey)),
-                      const SizedBox(height: 6),
+                      Text("Email Address", style: TextStyle(color: Colors.grey)),
+                      SizedBox(height: 6),
 
                       TextFormField(
                         controller: emailController,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: "Type Your Email Here",
                           enabledBorder: UnderlineInputBorder(
                             borderSide: BorderSide(color: Colors.grey),
@@ -141,17 +141,17 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                       ),
 
-                      const SizedBox(height: 24),
+                      SizedBox(height: 24),
 
-                      const Text("Password", style: TextStyle(color: Colors.grey)),
-                      const SizedBox(height: 6),
+                      Text("Password", style: TextStyle(color: Colors.grey)),
+                      SizedBox(height: 6),
 
                       TextFormField(
                         controller: passwordController,
                         obscureText: _obscurePassword,
                         decoration: InputDecoration(
                           hintText: "Type Your Password",
-                          enabledBorder: const UnderlineInputBorder(
+                          enabledBorder: UnderlineInputBorder(
                             borderSide: BorderSide(color: Colors.grey),
                           ),
                           suffixIcon: IconButton(
@@ -175,7 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                       ),
 
-                      const SizedBox(height: 32),
+                      SizedBox(height: 32),
 
                       SizedBox(
                         width: double.infinity,
@@ -186,12 +186,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 28),
+                      SizedBox(height: 28),
 
                       Center(
                         child: GestureDetector(
                           onTap: widget.onRegisterTap,
-                          child: const Text(
+                          child: Text(
                             "Don’t have an account? Register",
                             style: TextStyle(
                               fontSize: 14,
@@ -202,7 +202,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: 40),
+                      SizedBox(height: 40),
                     ],
                   ),
                 ),

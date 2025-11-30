@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen>
   void initState() {
     super.initState();
 
-    Future.delayed(const Duration(milliseconds: 200), () {
+    Future.delayed(Duration(milliseconds: 200), () {
       setState(() {
         _opacity = 1;
         _scale = 1.0;
@@ -39,11 +39,11 @@ class _SplashScreenState extends State<SplashScreen>
       body: Center(
         child: AnimatedOpacity(
           opacity: _opacity,
-          duration: const Duration(milliseconds: 900),
+          duration: Duration(milliseconds: 900),
           curve: Curves.easeOut,
           child: AnimatedScale(
             scale: _scale,
-            duration: const Duration(milliseconds: 800),
+            duration: Duration(milliseconds: 800),
             curve: Curves.easeOutBack,
             child: Image.asset(
               'assets/images/logo.png',

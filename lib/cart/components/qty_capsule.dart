@@ -16,7 +16,7 @@ class QtyCapsule extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 5),
       decoration: BoxDecoration(
         color: AppColors.primary,
         borderRadius: BorderRadius.circular(40),
@@ -25,21 +25,21 @@ class QtyCapsule extends StatelessWidget {
         children: [
           GestureDetector(
             onTap: onRemove,
-            child: const Icon(Icons.remove, color: Colors.white, size: 20),
+            child: Icon(Icons.remove, color: Colors.white, size: 20),
           ),
-          const SizedBox(width: 15),
+          SizedBox(width: 15),
           Text(
             quantity.toString(),
-            style: const TextStyle(
+            style: TextStyle(
               color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(width: 15),
+          SizedBox(width: 15),
           GestureDetector(
             onTap: onAdd,
-            child: const Icon(Icons.add, color: Colors.white, size: 20),
+            child: Icon(Icons.add, color: Colors.white, size: 20),
           ),
         ],
       ),

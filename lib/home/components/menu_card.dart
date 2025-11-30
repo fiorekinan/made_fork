@@ -40,11 +40,11 @@ class MenuCard extends StatelessWidget {
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 15,
-                      offset: const Offset(0, 8),
+                      offset: Offset(0, 8),
                     ),
                   ],
                 ),
-                padding: const EdgeInsets.only(
+                padding: EdgeInsets.only(
                   top: 100,
                   left: 10,
                   right: 10,
@@ -55,16 +55,16 @@ class MenuCard extends StatelessWidget {
                     Text(
                       product.title,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                         height: 1.1,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    SizedBox(height: 8),
                     Text(
                       product.getFormattedPrice(),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: Color(0xFFFF460A),

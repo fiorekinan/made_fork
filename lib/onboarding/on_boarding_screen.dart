@@ -5,7 +5,7 @@ import 'package:madefork_app/utils/app_colors.dart';
 class OnBoardingScreen extends StatelessWidget {
   const OnBoardingScreen({super.key});
 
-  Route _fadeRoute() {
+  Route _fadeToAuth() {
     return PageRouteBuilder(
       transitionDuration: Duration(milliseconds: 400),
       pageBuilder: (context, animation, secondaryAnimation) => AuthWrapper(),
@@ -28,13 +28,13 @@ class OnBoardingScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 40),
+               SizedBox(height: 40),
               Align(
                 alignment: Alignment.topLeft,
                 child: Image.asset("assets/images/logo.png", height: 60),
               ),
-              SizedBox(height: 40),
-              Text(
+               SizedBox(height: 40),
+               Text(
                 "Food for\nEveryone",
                 style: TextStyle(
                   color: Colors.white,
@@ -42,7 +42,7 @@ class OnBoardingScreen extends StatelessWidget {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              SizedBox(height: 30),
+               SizedBox(height: 30),
               Expanded(
                 child: Center(
                   child: Image.asset(
@@ -52,31 +52,34 @@ class OnBoardingScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 30),
-              GestureDetector(
-                onTap: () {
-                  Navigator.of(context).pushReplacement(_fadeRoute());
-                },
-                child: Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.symmetric(vertical: 20),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(24),
+               SizedBox(height: 30),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).pushReplacement(_fadeToAuth());
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: AppColors.primary,
+                    padding:  EdgeInsets.symmetric(vertical: 20),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    elevation: 0,
                   ),
-                  child: Center(
-                    child: Text(
-                      "Get started",
-                      style: TextStyle(
-                        color: AppColors.primary,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  child: Text(
+                    "Get started",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
               ),
-              SizedBox(height: 30),
+
+               SizedBox(height: 30),
             ],
           ),
         ),

@@ -38,7 +38,7 @@ class OptionItem extends StatelessWidget {
 
           if (icon != null)
             Container(
-              padding: const EdgeInsets.all(10),
+              padding: EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: (backgroundColor ?? Colors.grey.withValues(alpha: .15)),
                 borderRadius: BorderRadius.circular(12),
@@ -49,10 +49,10 @@ class OptionItem extends StatelessWidget {
               ),
             ),
 
-          const SizedBox(width: 14),
+          SizedBox(width: 14),
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
             ),

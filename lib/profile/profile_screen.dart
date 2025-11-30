@@ -30,14 +30,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding:  EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               child: Row(
                 children: [
                   GestureDetector(
                     onTap: () {
                       Navigator.pushNamed(context, '/main');
                     },
-                    child: const Icon(Icons.arrow_back, size: 28),
+                    child:  Icon(Icons.arrow_back, size: 28),
                   ),
                 ],
               ),
@@ -45,13 +45,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 25),
+                padding:  EdgeInsets.symmetric(horizontal: 25),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 10),
+                     SizedBox(height: 10),
 
-                    const Text(
+                     Text(
                       "My profile",
                       style: TextStyle(
                         fontSize: 32,
@@ -59,12 +59,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
 
-                    const SizedBox(height: 25),
+                    SizedBox(height: 25),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                         Text(
                           "Personal details",
                           style: TextStyle(
                             fontSize: 18,
@@ -73,7 +73,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         TextButton(
                           onPressed: () {},
-                          child: const Text(
+                          child:  Text(
                             "change",
                             style: TextStyle(
                               fontSize: 16,
@@ -85,10 +85,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: 15),
+                    SizedBox(height: 15),
 
                     Container(
-                      padding: const EdgeInsets.all(18),
+                      padding: EdgeInsets.all(18),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(22),
@@ -96,7 +96,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           BoxShadow(
                             color: Colors.black.withAlpha(10),
                             blurRadius: 20,
-                            offset: const Offset(0, 10),
+                            offset: Offset(0, 10),
                           ),
                         ],
                       ),
@@ -112,32 +112,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               fit: BoxFit.cover,
                             ),
                           ),
-                          const SizedBox(width: 15),
+                          SizedBox(width: 15),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   username,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700,
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(height: 6),
+                                SizedBox(height: 6),
                                 Text(
                                   email,
-                                  style: const TextStyle(color: Colors.grey),
+                                  style: TextStyle(color: Colors.grey),
                                   overflow: TextOverflow.ellipsis,
                                 ),
-                                const Divider(height: 14, thickness: .5),
-                                const Text(
+                                 Divider(height: 14, thickness: .5),
+                                 Text(
                                   "+234 9011039271",
                                   overflow: TextOverflow.ellipsis,
                                 ),
-                                const Divider(height: 14, thickness: .5),
-                                const Text(
+                                 Divider(height: 14, thickness: .5),
+                                 Text(
                                   "No 15 uti street off ovie palace road effurun delta state",
                                   softWrap: true,
                                   maxLines: 3,
@@ -150,18 +150,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
 
-                    const SizedBox(height: 30),
-                    const ProfileMenu(title: "Orders"),
-                    const ProfileMenu(title: "Pending reviews"),
-                    const ProfileMenu(title: "Help"),
-                    const SizedBox(height: 40),
+                     SizedBox(height: 30),
+                     ProfileMenu(title: "Orders"),
+                     ProfileMenu(title: "Pending reviews"),
+                     ProfileMenu(title: "Help"),
+                     SizedBox(height: 40),
                   ],
                 ),
               ),
             ),
 
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 60),
+              padding:  EdgeInsets.symmetric(horizontal: 20, vertical: 60),
               child: SizedBox(
                 width: double.infinity,
                 height: 65,
@@ -193,8 +193,8 @@ class ProfileMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 15),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
+      margin:  EdgeInsets.only(bottom: 15),
+      padding:  EdgeInsets.symmetric(horizontal: 18, vertical: 20),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
@@ -202,7 +202,7 @@ class ProfileMenu extends StatelessWidget {
           BoxShadow(
             color: Colors.black.withAlpha(10),
             blurRadius: 15,
-            offset: const Offset(0, 5),
+            offset:  Offset(0, 5),
           ),
         ],
       ),
@@ -211,9 +211,9 @@ class ProfileMenu extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            style:  TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
-          const Icon(Icons.arrow_forward_ios, size: 18),
+           Icon(Icons.arrow_forward_ios, size: 18),
         ],
       ),
     );

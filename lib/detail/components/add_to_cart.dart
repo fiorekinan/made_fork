@@ -16,11 +16,11 @@ const AddToCart({
  @override
  Widget build(BuildContext context) {
    return Padding(
-     padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+     padding: EdgeInsets.symmetric(vertical: defaultPadding),
      child: Row(
        children: [
          Container(
-           margin: const EdgeInsets.only(right: defaultPadding),
+           margin: EdgeInsets.only(right: defaultPadding),
            height: 50,
            width: 54,
            decoration: BoxDecoration(
@@ -28,7 +28,7 @@ const AddToCart({
              border: Border.all(),
            ),
            child: IconButton(
-             icon: const Icon(Icons.add_shopping_cart_outlined),
+             icon: Icon(Icons.add_shopping_cart_outlined),
             
              onPressed: () {
                ScaffoldMessenger.of(context).showSnackBar(
@@ -36,7 +36,7 @@ const AddToCart({
                    content: Text(
                      "Successfully Added ${product.title}",
                    ),
-                   duration: const Duration(seconds: 2),
+                   duration: Duration(seconds: 2),
                  ),
                );
              },
@@ -56,11 +56,11 @@ const AddToCart({
                  ScaffoldMessenger.of(context).showSnackBar(
                    SnackBar(
                      content: Text("${product.title} is purchased"),
-                     duration: const Duration(seconds: 2),
+                     duration: Duration(seconds: 2),
                    ),
                  );
                },
-               child: const Text(
+               child: Text(
                  "BUY NOW",
                  style: TextStyle(
                    fontWeight: FontWeight.bold,

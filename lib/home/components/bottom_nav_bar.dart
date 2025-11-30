@@ -1,5 +1,3 @@
-// ignore_for_file: prefer_const_constructors_in_immutables
-
 import 'package:flutter/material.dart';
 
 class BottomNavBar extends StatelessWidget {
@@ -15,9 +13,9 @@ class BottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF2F2F2),
+        color: Color(0xFFF2F2F2),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withAlpha(13),
@@ -46,7 +44,7 @@ class BottomNavBar extends StatelessWidget {
       child: Icon(
         icon,
         size: 28,
-        color: active ? const Color(0xFFFF6A3D) : Colors.grey,
+        color: active ? Color(0xFFFF6A3D) : Colors.grey,
       ),
     );
   }

@@ -21,17 +21,17 @@ class _WishlistScreenState extends State<WishlistScreen> {
     final bool isEmpty = widget.products.isEmpty;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F6F8),
+      backgroundColor: Color(0xFFF6F6F8),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          icon: Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () {
             Navigator.pushReplacementNamed(context, '/main');
           },
         ),
-        title: const Text(
+        title: Text(
           "Wishlist",
           style: TextStyle(
             color: Colors.black,
@@ -60,9 +60,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
                   size: 100,
                 ),
 
-                const SizedBox(height: 15),
+                SizedBox(height: 15),
 
-                const Text(
+                Text(
                   "No wishlists yet",
                   style: TextStyle(
                     fontSize: 28,
@@ -71,9 +71,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
 
-                const Text(
+                Text(
                   "Hit the orange button down\nbelow to Add your first wishlist",
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 20, color: Colors.black54),
@@ -84,7 +84,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
         ),
 
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 60),
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 60),
           child: SizedBox(
             width: double.infinity,
             height: 65,
@@ -103,12 +103,12 @@ class _WishlistScreenState extends State<WishlistScreen> {
   Widget _buildWishlistView() {
     return Column(
       children: [
-        const SizedBox(height: 10),
-        const Text(
+         SizedBox(height: 10),
+         Text(
           "☞ swipe on an item",
           style: TextStyle(color: Colors.black54, fontSize: 14),
         ),
-        const SizedBox(height: 15),
+         SizedBox(height: 15),
 
         Expanded(
           child: ListView.builder(
@@ -120,13 +120,13 @@ class _WishlistScreenState extends State<WishlistScreen> {
                 key: ValueKey(p.id),
 
                 endActionPane: ActionPane(
-                  motion: const DrawerMotion(),
+                  motion:  DrawerMotion(),
                   extentRatio: 0.40,
                   children: [
                     CustomSlidableAction(
                       backgroundColor: Colors.transparent,
                       autoClose: false,
-                      padding: const EdgeInsets.only(right: 8),
+                      padding:  EdgeInsets.only(right: 8),
                       onPressed: (_) {},
                       child: _circleButtonDisabled(icon: Icons.favorite),
                     ),
@@ -134,7 +134,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
                     CustomSlidableAction(
                       backgroundColor: Colors.transparent,
                       autoClose: true,
-                      padding: const EdgeInsets.only(left: 8),
+                      padding: EdgeInsets.only(left: 8),
                       onPressed: (_) {},
                       child: _circleButton(
                         icon: Icons.delete_outline,
@@ -164,7 +164,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
       child: Container(
         width: 55,
         height: 55,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.primary,
           shape: BoxShape.circle,
         ),
@@ -177,7 +177,7 @@ class _WishlistScreenState extends State<WishlistScreen> {
     return Container(
       width: 55,
       height: 55,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.primary,
         shape: BoxShape.circle,
       ),

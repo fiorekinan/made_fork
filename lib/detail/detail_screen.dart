@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:madefork_app/cart/cart_screen.dart';
-import 'package:madefork_app/check%20out/widgets/primary_button.dart';
+import 'package:madefork_app/check out/widgets/primary_button.dart';
 import 'package:madefork_app/models/products_model.dart';
 import 'package:madefork_app/utils/app_colors.dart';
+
+String formatPrice(int price) {
+  return "Rp ${price.toString().replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (m) => "${m[1]}.")}";
+}
 
 class DetailScreen extends StatefulWidget {
   final ProductsModel product;
@@ -23,7 +27,7 @@ class _DetailScreenState extends State<DetailScreen>
 
     rotateController = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 20),
+      duration: Duration(seconds: 20),
     )..repeat();
   }
 
@@ -46,9 +50,9 @@ class _DetailScreenState extends State<DetailScreen>
 
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: EdgeInsets.symmetric(horizontal: 20),
           child: Padding(
-            padding: const EdgeInsets.all(10),
+            padding: EdgeInsets.all(10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -57,7 +61,7 @@ class _DetailScreenState extends State<DetailScreen>
                   children: [
                     GestureDetector(
                       onTap: () => Navigator.pop(context),
-                      child: const Icon(Icons.arrow_back_ios_new, size: 20),
+                      child: Icon(Icons.arrow_back_ios_new, size: 20),
                     ),
                     GestureDetector(
                       onTap: toggleFavorite,
@@ -70,7 +74,7 @@ class _DetailScreenState extends State<DetailScreen>
                   ],
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
 
                 Center(
                   child: SizedBox(
@@ -94,31 +98,57 @@ class _DetailScreenState extends State<DetailScreen>
                   ),
                 ),
 
-                const SizedBox(height: 40),
+                SizedBox(height: 26),
 
-                const Text(
-                  "Delivery info",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                Center(
+                  child: Text(
+                    widget.product.title,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-                const SizedBox(height: 4),
+
+                SizedBox(height: 6),
+
+                Center(
+                  child: Text(
+                    formatPrice(widget.product.price),
+                    style: TextStyle(
+                      fontSize: 22,
+                      color: Colors.deepOrange,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: 35),
+
+                Text(
+                  "Delivery info",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
+                ),
+                SizedBox(height: 4),
                 Text(
                   "Delivered between monday aug and thursday 20 from 8pm to 9:32 pm",
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+                  style: TextStyle(color: Colors.grey, fontSize: 15),
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
 
-                const Text(
+                Text(
                   "Return policy",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(
                   "All our foods are double checked before leaving our stores. If you find a broken item, please contact our hotline immediately.",
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+                  style: TextStyle(color: Colors.grey, fontSize: 15),
                 ),
 
-                const Spacer(),
+                Spacer(),
 
                 SizedBox(
                   width: double.infinity,
@@ -136,8 +166,7 @@ class _DetailScreenState extends State<DetailScreen>
                     },
                   ),
                 ),
-
-                const SizedBox(height: 20),
+               SizedBox(height: 20),
               ],
             ),
           ),

@@ -19,8 +19,8 @@ class CustomHomeAppBar extends StatelessWidget {
               "Location",
               style: TextStyle(fontSize: 14, color: Colors.grey.shade500),
             ),
-            const SizedBox(height: 3),
-            const Text(
+            SizedBox(height: 3),
+            Text(
               "Jakarta, Indonesia",
               style: TextStyle(
                 fontSize: 22,
@@ -31,7 +31,7 @@ class CustomHomeAppBar extends StatelessWidget {
           ],
         ),
         Padding(
-          padding: const EdgeInsets.only(top: 14),
+          padding: EdgeInsets.only(top: 14),
           child: GestureDetector(
             onTap: () {
               Navigator.push(
